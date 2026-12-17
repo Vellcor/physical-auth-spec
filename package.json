@@ -1,0 +1,10 @@
+{
+  "name": "@vellcor/physical-auth-spec",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Open cryptographic protocol spec, reference verifier, and MCP entrypoint for Vellcor Physical Auth (https://mcp.vellcor.com/mcp).",
+  "bin": {
+    "vellcor-mcp": "./mcp-server.mjs"
+  },
+  "license": "MIT"
+}
