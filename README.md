@@ -1,10 +1,39 @@
-# Vellcor Physical Auth — Open Cryptographic Specification (v1.0)
+# Vellcor Physical Auth — Open-Source MCP Server & Cryptographic Specification (v1.0)
 
 > **Nothing on the internet can be trusted. Physical proof can.**
 
-This repository publishes the open, double-blind cryptographic specification and reference verifier for **Vellcor Physical Auth** (`https://vellcor.com`) — an air-gapped, single-use physical verification system built to stop AI voice-clone wire fraud, deepfake caller spoofing, and remote account takeovers without client apps or hardware tokens.
+This repository contains the **open-source MIT-licensed Model Context Protocol (MCP) server** (`mcp-server.mjs` + `Dockerfile`), the double-blind cryptographic specification, and the reference verifier (`verify.ts`) for **Vellcor Physical Auth** (`https://vellcor.com`) — an air-gapped, single-use physical verification system built to stop AI voice-clone wire fraud, deepfake caller spoofing, and remote account takeovers without client apps or hardware tokens.
 
-## Why Publish an Open Specification?
+## Open-Source MCP Server (`mcp-server.mjs`)
+
+The full stdio JSON-RPC 2.0 MCP server implementation is included directly in this repository at [`mcp-server.mjs`](./mcp-server.mjs) (with a ready-to-run [`Dockerfile`](./Dockerfile) and zero external runtime dependencies on Node.js 20+).
+
+### Included MCP Tools
+| Tool | Description |
+| --- | --- |
+| `screen_address` | Screen a US physical mailing address via USPS DPV and CMRA virtual-mailbox fraud checks before mailing a verification sheet. |
+| `issue_verification_sheet` | Issue an air-gapped, double-blind, single-use 20-code physical verification sheet mailed via non-forwarding USPS mail. |
+| `verify_code` | Verify and permanently burn a single-use 6-character Crockford Base32 code spoken over the phone in 15 seconds, returning an immutable SEC Reg S-P audit receipt. |
+| `get_account_status` | Check Vellcor workspace plan tier and remaining live physical sheet credits. |
+
+### Running the Open-Source MCP Server Locally (stdio)
+```bash
+git clone https://github.com/Vellcor/physical-auth-spec.git
+cd physical-auth-spec
+node mcp-server.mjs
+```
+
+Or via Docker:
+```bash
+docker build -t vellcor-physical-auth-mcp .
+docker run -i --rm vellcor-physical-auth-mcp
+```
+
+### Hosted Remote MCP Endpoint (OAuth 2.1 + PKCE)
+For 1-click hosted OAuth 2.1 + PKCE execution in Claude, ChatGPT, or Cursor without running Docker locally, connect directly to:
+- `https://mcp.vellcor.com/mcp`
+
+## Why Publish an Open Specification & MCP Server?
 
 Chief Compliance Officers (CCOs), FinTech security engineers, and institutional auditors should never have to trust "black-box security claims." Vellcor's core security guarantee is structural:
 
@@ -41,4 +70,4 @@ Even a full SQL dump of `vault_db` without access to the hardware KMS pepper can
 - **Remote MCP Server (OAuth 2.1 + PKCE):** `https://mcp.vellcor.com/mcp`
 
 ## License
-Specification & reference verifier released under the **MIT License**.
+The MCP server (`mcp-server.mjs`), `Dockerfile`, cryptographic specification, and reference verifier (`verify.ts`) are all released under the **MIT License** (see [`LICENSE`](./LICENSE)).
