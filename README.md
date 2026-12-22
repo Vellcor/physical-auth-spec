@@ -1,5 +1,7 @@
 # Vellcor Physical Auth — Open-Source MCP Server & Cryptographic Specification (v1.0)
 
+[![M8ven Score](https://m8ven.ai/badge/mcp/vellcor-physical-auth-spec-vpaapz?v=2cb5795ed3d32b2ef92fe7ed4ef21f83)](https://m8ven.ai/mcp/vellcor-physical-auth-spec-vpaapz?s=readme)
+
 > **Nothing on the internet can be trusted. Physical proof can.**
 
 This repository contains the **open-source MIT-licensed Model Context Protocol (MCP) server** (`mcp-server.mjs` + `Dockerfile`), the double-blind cryptographic specification, and the reference verifier (`verify.ts`) for **Vellcor Physical Auth** (`https://vellcor.com`) — an air-gapped, single-use physical verification system built to stop AI voice-clone wire fraud, deepfake caller spoofing, and remote account takeovers without client apps or hardware tokens.
